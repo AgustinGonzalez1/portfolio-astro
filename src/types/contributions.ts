@@ -1,5 +1,3 @@
 import type { WorkItem } from "./work";
 
-export type Contribution = WorkItem & {
-  category: string;
-};
+export type Contribution = WorkItem;

@@ -1,0 +1,27 @@
+---
+import { profile } from "../data/profile";
+import { email, socialLinks } from "../data/socials";
+---
+
+<section class="contact" id="contacto">
+  <h2>Hablemos sobre tu próximo proyecto</h2>
+  <div class="contact-bar">
+    <a class="contact-mail" href={`mailto:${email}`}>
+      <span data-fit>{email}</span>
+    </a>
+    <div class="contact-row">
+      <ul>
+        {
+          socialLinks.map(({ label, href }) => (
+            <li>
+              <a class="link" href={href} target="_blank" rel="noopener">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p>{profile.location}</p>
+    </div>
+  </div>
+</section>

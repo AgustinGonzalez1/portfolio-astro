@@ -3,8 +3,7 @@ import photo from "../assets/profile.png";
 export const profile = {
   name: "Ricardo Gonzalez",
   location: "Buenos Aires, Argentina",
-  logo: "/logo.svg",
   photo,
-  photoAlt: "Foto de perfil",
+  photoAlt: "Retrato de Agustín González",
   cvUrl: "/ricardo-agustin-gonzalez-cv.pdf",
 };

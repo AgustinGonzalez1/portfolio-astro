@@ -7,24 +7,18 @@ export default defineConfig({
   build: {
     inlineStylesheets: "always",
   },
+  redirects: {
+    "/about": "/#sobre-mi",
+  },
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "DM Sans",
+      name: "Familjen Grotesk",
       cssVariable: "--font-body",
-      weights: [400, 500, 600],
+      weights: ["400 600"],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["sans-serif"],
-    },
-    {
-      provider: fontProviders.google(),
-      name: "Libre Caslon Display",
-      cssVariable: "--font-heading",
-      weights: [400],
-      styles: ["normal"],
-      subsets: ["latin"],
-      fallbacks: ["serif"],
     },
   ],
   vite: {

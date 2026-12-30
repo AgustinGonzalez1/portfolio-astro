@@ -3,5 +3,4 @@ export type Experience = {
   role: string;
   startDate: string;
   endDate?: string;
-  focus: string;
 };

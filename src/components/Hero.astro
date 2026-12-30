@@ -1,66 +1,25 @@
 ---
-import { Picture } from "astro:assets";
-import { ArrowUpRight } from "@lucide/astro";
 import { profile } from "../data/profile";
-
-const currentYear = new Date().getFullYear();
-const photoRatio = profile.photo.width / profile.photo.height;
-const photoSizes = [
-  `(min-width: 1051px) ${Math.ceil(Math.max(606, 640 * photoRatio))}px`,
-  `(min-width: 721px) max(${Math.ceil(540 * photoRatio)}px, calc(100vw - 80px))`,
-  `max(${Math.ceil(430 * photoRatio)}px, calc(100vw - 34px))`,
-].join(", ");
 ---
 
-<section id="home" class="hero" aria-labelledby="hero-title">
-  <div class="hero-inner">
-    <div class="copy">
-      <p class="kicker">Full Stack Developer · Docente</p>
-      <h1 id="hero-title">
-        Desarrollo<br />
-        con <em>criterio.</em>
-      </h1>
-      <p class="lead">
-        Desarrollo productos web claros, rápidos y bien resueltos. Menos ruido
-        visual, más intención, estructura y experiencia.
-      </p>
-      <div class="actions">
-        <a class="button-primary" href="#projects">
-          <span>Ver proyectos</span>
-          <ArrowUpRight class="icon-arrow" />
-        </a>
-        <a class="secondary" href="/about">
-          <span>Sobre mí</span>
-          <ArrowUpRight class="icon-arrow" />
-        </a>
-      </div>
-    </div>
-
-    <div class="visual">
-      <span class="sideword" aria-hidden="true">Vulcanis · {currentYear}</span>
-      <div class="photo">
-        <Picture
-          src={profile.photo}
-          alt={profile.photoAlt}
-          width={Math.min(profile.photo.width, 960)}
-          widths={[320, 480, 640, 768, 960, 1152, 1280, 1536]}
-          sizes={photoSizes}
-          formats={["avif"]}
-          fallbackFormat="webp"
-          priority
-        />
-        <span class="index" aria-hidden="true">01</span>
-        <div class="status-badge">
-          <div class="status-copy">
-            <p class="status-row">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>Disponible para</span>
-            </p>
-            <strong>Nuevos proyectos</strong>
-          </div>
-          <ArrowUpRight class="icon-arrow status-arrow" />
-        </div>
-      </div>
+<section class="hero" id="inicio">
+  <h1>
+    <span data-glass>Desarrollo</span>
+    <span data-glass>con criterio</span>
+  </h1>
+  <div class="hero-lead">
+    <p>
+      Soy Agustín González, desarrollador full stack y docente. Hago productos
+      web claros, rápidos y bien resueltos.
+    </p>
+    <div class="hero-actions">
+      <a class="button" href="#proyectos">Ver proyectos</a>
+      <a
+        class="button button--outline"
+        href={profile.cvUrl}
+        target="_blank"
+        rel="noopener">Descargar CV</a
+      >
     </div>
   </div>
 </section>
