@@ -7,9 +7,9 @@ Este repositorio contiene el código de mi portafolio profesional. El sitio mues
 - **Astro 7** para generar páginas estáticas con JavaScript solo donde hace falta.
 - **TypeScript** para un código más seguro y mantenible.
 - **Tailwind CSS** con un diseño responsivo desde el primer momento.
-- **Lucide para Astro** para los iconos SVG de la interfaz.
-- **Portada adaptable** con foto optimizada, enlaces a proyectos y presentación personal.
-- **Menú móvil** con apertura y cierre animados; se cierra al elegir un enlace o hacer clic fuera.
+- **OGL**, una librería WebGL liviana, para la espiral de trabajos alrededor de la V de vidrio.
+- **Recorrido de trabajos** con scroll, arrastre, flechas del teclado o botones.
+- **Alternativas incluidas**: sin WebGL 2 se muestran las capturas, sin JavaScript se listan todos los trabajos y con movimiento reducido no hay animaciones automáticas.
 - **Imágenes optimizadas con Astro**: AVIF con alternativa WebP y tamaños adaptados a la pantalla.
 - **Fuentes servidas desde el sitio** y precargadas para acelerar el primer renderizado.
 - Información personal, proyectos, aportes, experiencia y habilidades centralizada en `src/data` para facilitar su edición.
@@ -79,13 +79,14 @@ npm run preview
 
 ```
 portfolio-astro/
-├── public/                # Logo, iconos, imagen para compartir y CV
+├── public/                # Iconos, imagen para compartir y CV
 ├── src/
 │   ├── assets/            # Fotos, capturas y logos originales
 │   ├── components/        # Componentes Astro
 │   ├── data/              # Perfil, redes y contenido del portfolio
 │   ├── layouts/           # Plantillas base de las páginas
 │   ├── pages/             # Rutas del sitio
+│   ├── scripts/           # Navegación entre trabajos y escena 3D
 │   ├── styles/            # Estilos globales
 │   └── types/             # Definiciones de TypeScript
 ├── .nvmrc                 # Versión de Node para desarrollo
@@ -96,40 +97,35 @@ portfolio-astro/
 
 Los datos personales y las colecciones se editan en `src/data/`:
 
-- `profile.ts`: nombre, ubicación, logo, foto, texto alternativo de la foto y CV.
+- `profile.ts`: nombre, ubicación, foto, texto alternativo de la foto y CV.
 - `socials.ts`: LinkedIn, GitHub, Instagram, YouTube (MrCodigos) y correo.
-- `projects.ts`: proyectos, con descripción breve, año, stack y enlace.
-- `contributions.ts`: aportes profesionales, con descripción breve, categoría y enlace.
-- `experience.ts`: experiencia laboral, con rol, fechas y enfoque. Si omitís `endDate`, se muestra como trabajo actual.
+- `projects.ts`: proyectos, con descripción breve, captura, año, stack y enlace.
+- `contributions.ts`: aportes profesionales, con descripción breve, stack, enlace y captura opcional. Sin captura, la placa muestra el stack.
+- `experience.ts`: experiencia laboral, con rol y fechas. Si omitís `endDate`, se muestra como trabajo actual.
 - `skills.ts`: tecnologías agrupadas en Front-end, Back-end, Datos y Herramientas.
 
-Los textos propios de cada sección se editan directamente en su componente: `Hero.astro` para la portada, `AboutSummary.astro` para el resumen personal, `AboutMe.astro` para la biografía y `Connect.astro` para el contacto. Los encabezados y las introducciones de las secciones de proyectos, aportes, experiencia y habilidades están en sus respectivos componentes.
+Los textos propios de cada sección se editan en su componente: `Hero.astro`, `Works.astro`, `About.astro`, `Experience.astro` y `Contact.astro`.
 
-Guarda las fotos, capturas y logos en `src/assets/` e impórtalos desde los datos o componentes. La foto del hero usa `Picture` para generar AVIF y WebP durante la compilación. Los tamaños consideran el encuadre de la foto con `object-fit: cover`, conservando nitidez en pantallas de mayor densidad. Los originales se conservan en el repositorio y las imágenes sin referencias no se incluyen en el sitio generado.
+Las capturas de los trabajos van en `src/assets/work/` y se importan desde los datos. Las imágenes sin referencias no se incluyen en el sitio generado.
 
-Los proyectos y aportes comparten `ContentSection.astro` para el encabezado y `WorkRow.astro` para las filas numeradas. Los proyectos muestran año y stack; los aportes, su categoría en una fila más compacta.
+La ruta anterior `/about` redirige a la sección "Sobre mí" de la portada (`astro.config.mjs`).
 
-`Experience.astro` reutiliza `ContentSection.astro` y presenta la experiencia como una línea de tiempo adaptable, destacando los trabajos actuales.
+### Escena 3D
 
-`AboutSummary.astro` muestra el resumen de la portada y enlaza a `/about`, donde `AboutMe.astro` presenta la biografía completa. Las secciones comparten sus márgenes, tipografía base y rótulos desde `global.css`.
+- `src/scripts/works.ts`: relación entre el scroll y el trabajo actual, botones, teclado y arrastre.
+- `src/scripts/helix.ts`: escena con OGL. Los colores están en `palette`; las posiciones, en `spiral`, `closeUp` y `glassPlacement`.
+- `src/scripts/main.ts`: arranque. La escena se descarga aparte, sin demorar el contenido.
+- `src/assets/glass-v.json`: puntos y triángulos de la V.
 
-`ContactHeader.astro` reúne el CV y las redes en texto en la presentación de `/about`; los estilos de botones y enlaces se comparten con la portada.
+Los títulos con `data-glass` se copian al lienzo para que el vidrio los refracte; el texto real sigue en el HTML.
 
-`Skills.astro` reutiliza `ContentSection.astro` y muestra cada grupo de tecnologías como una fila, apilando el título y las herramientas en móvil.
+### Estilos y tipografía
 
-Para actualizar las redes sociales, edita `src/data/socials.ts`: `SocialLinks.astro` las muestra en la sección del CV y el contacto.
+Los estilos y los colores están en `src/styles/global.css`. Familjen Grotesk se configura con la API de fuentes de Astro en `astro.config.mjs`: se descarga al compilar y se sirve desde el propio sitio.
 
-`Connect.astro` es el pie compartido de ambas páginas, con ubicación, año actualizado al compilar, redes (incluido el canal de YouTube) y enlace al correo configurado en `socials.ts`. Los iconos SVG de `src/assets/icons/` se insertan directamente en el HTML y usan el color del enlace.
+La URL pública está definida en `site` dentro de `astro.config.mjs`. `Layout.astro` genera los metadatos compartidos.
 
-Las flechas de la interfaz usan `ArrowUpRight` de `@lucide/astro`. Para agregar otro icono, importalo desde esa misma librería y usalo como componente Astro; solo se incluyen los iconos utilizados, como SVG estáticos. Los tamaños y la alineación de las flechas se comparten desde `.icon-arrow` en `global.css`. Los logos de redes sociales se mantienen en `src/assets/icons/`.
-
-La URL pública está definida en `site` dentro de `astro.config.mjs`. Cada página pasa su título y descripción a `Layout.astro`, que genera los metadatos compartidos.
-
-Todos los estilos están en `src/styles/global.css`, importado una vez desde `Layout.astro`. El archivo está organizado en estilos base, reglas compartidas, secciones y ajustes por tamaño de pantalla. La tipografía y los contenedores se definen una sola vez; los selectores de cada sección evitan que sus estilos afecten a otras. Tailwind proporciona el reinicio de estilos base. Al compilar, Astro inserta el CSS en el HTML mediante `build.inlineStylesheets`, evitando una solicitud que bloquee el renderizado.
-
-DM Sans y Libre Caslon Display se configuran con la API de fuentes de Astro en `astro.config.mjs`. Astro las descarga de Google durante el desarrollo o la compilación y las guarda en caché; el primer uso requiere conexión. El navegador recibe los archivos WOFF2 desde el propio sitio, con precargas generadas por `Font` en `Layout.astro`, `font-display: swap` y fuentes de respaldo ajustadas para reducir cambios de diseño.
-
-`public/logo.svg` se muestra al inicio del navbar. Sus versiones para otros usos son `favicon.svg`, `favicon.png` (32 × 32), `apple-touch-icon.png` (180 × 180) y `og-image.png` (1200 × 630). Si reemplazás el logo, actualizá también estas versiones.
+El logo está en `Navbar.astro`. Sus otras versiones son `favicon.svg`, `favicon.png` (32 × 32), `apple-touch-icon.png` (180 × 180) y `og-image.png` (1200 × 630, captura de la portada).
 
 ---
 

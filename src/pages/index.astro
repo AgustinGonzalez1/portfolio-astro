@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Hero from "../components/Hero.astro";
-import Projects from "../components/Projects.astro";
-import AboutSummary from "../components/AboutSummary.astro";
+import Works from "../components/Works.astro";
+import About from "../components/About.astro";
 import Experience from "../components/Experience.astro";
-import Aportes from "../components/Aportes.astro";
+import Contact from "../components/Contact.astro";
 import { profile } from "../data/profile";
 ---
 
@@ -13,8 +13,8 @@ import { profile } from "../data/profile";
   description={`Portfolio de ${profile.name}, desarrollador Full Stack y docente de programación. Proyectos web, aportes profesionales y experiencia con PERN, Python y Vue.`}
 >
   <Hero />
-  <Projects />
-  <Aportes />
+  <Works />
+  <About />
   <Experience />
-  <AboutSummary />
+  <Contact />
 </Layout>

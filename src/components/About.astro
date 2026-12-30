@@ -1,0 +1,41 @@
+---
+import { Picture } from "astro:assets";
+import { profile } from "../data/profile";
+import { skillGroups } from "../data/skills";
+---
+
+<section class="about" id="sobre-mi">
+  <Picture
+    src={profile.photo}
+    alt={profile.photoAlt}
+    formats={["avif", "webp"]}
+    fallbackFormat="jpeg"
+    widths={[640, 960, 1280, 1536]}
+    sizes="(max-width: 820px) 168vw, max(41vw, 150vh)"
+    loading="lazy"
+    pictureAttributes={{ class: "about-photo" }}
+  />
+  <div class="about-title">
+    <h2>Desarrollo productos digitales y también enseño a construirlos</h2>
+  </div>
+  <div class="about-text">
+    <p>
+      Trabajo en aplicaciones web e integraciones con Python y Vue, conectando
+      interfaces, lógica de negocio y datos.
+    </p>
+    <p>
+      Estudio la Tecnicatura Superior en Programación en Teclab. Me interesa que
+      lo complejo se entienda, cuando desarrollo y cuando enseño.
+    </p>
+  </div>
+  <div class="about-skills">
+    {
+      skillGroups.map((group) => (
+        <div>
+          <h3>{group.title}</h3>
+          <p>{group.items.join(", ")}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>
