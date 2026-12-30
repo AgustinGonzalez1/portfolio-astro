@@ -4,6 +4,6 @@ export const profile = {
   name: "Ricardo Gonzalez",
   location: "Buenos Aires, Argentina",
   photo,
-  photoAlt: "Retrato de Agustín González",
+  photoAlt: "Retrato de Agustin Gonzalez",
   cvUrl: "/ricardo-agustin-gonzalez-cv.pdf",
 };
