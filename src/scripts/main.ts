@@ -24,7 +24,15 @@ const usePlainVersion = (canvas: HTMLCanvasElement) => {
 initWorks();
 fitText();
 document.fonts.ready.then(fitText);
-addEventListener("resize", fitText);
+
+// En el celular, la barra del navegador cambia el alto al hacer scroll:
+// el texto solo depende del ancho.
+let fittedWidth = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === fittedWidth) return;
+  fittedWidth = innerWidth;
+  fitText();
+});
 
 const canvas = document.querySelector<HTMLCanvasElement>("#glass")!;
 import("./helix")

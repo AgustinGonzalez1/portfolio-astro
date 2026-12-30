@@ -25,9 +25,9 @@ const last = articles.length - 1;
 let current = 0;
 
 /** Distancia que se recorre mientras la sección queda fija. */
-export const travel = () => section.offsetHeight - innerHeight;
+export const travel = () => section.offsetHeight - pin.offsetHeight;
 /** Pausa antes del primer trabajo y después del último. */
-const margin = () => innerHeight * 0.1;
+const margin = () => pin.offsetHeight * 0.1;
 
 /** Posición continua: 0 es el primer trabajo y 1,5 está entre el 2.º y el 3.º. */
 export const position = () =>

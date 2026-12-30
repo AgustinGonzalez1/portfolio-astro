@@ -488,27 +488,59 @@ export const initHelix = async (
   const viewHeight =
     2 * Math.tan((FIELD_OF_VIEW * Math.PI) / 360) * CAMERA_DISTANCE;
   let width = 0;
+  // En el celular, `innerHeight` cambia cuando se esconde la barra del
+  // navegador. La escena usa el alto mínimo (svh), igual que las secciones,
+  // y el lienzo el máximo (lvh): así el modelo no salta.
   let height = 0;
+  let canvasHeight = 0;
+  let mainHeight = 0;
+  const main = document.querySelector<HTMLElement>("main")!;
+  const measure = (value: string) => {
+    const probe = document.createElement("div");
+    probe.style.cssText = `position:fixed;visibility:hidden;height:${value}`;
+    document.body.append(probe);
+    const size = probe.offsetHeight;
+    probe.remove();
+    return size || innerHeight;
+  };
   const resize = () => {
+    const small = measure("100svh");
+    const large = measure("100lvh");
+    if (
+      innerWidth === width &&
+      small === height &&
+      large === canvasHeight &&
+      main.offsetHeight === mainHeight
+    )
+      return;
     width = innerWidth;
-    height = innerHeight;
-    renderer.setSize(width, height);
+    height = small;
+    canvasHeight = large;
+    mainHeight = main.offsetHeight;
+    renderer.setSize(width, canvasHeight);
     const density = Math.min(pixelRatio, 1.5);
-    behind.setSize(Math.floor(width * density), Math.floor(height * density));
+    behind.setSize(
+      Math.floor(width * density),
+      Math.floor(canvasHeight * density),
+    );
     backfaces.setSize(
       Math.floor((width * pixelRatio) / 2),
-      Math.floor((height * pixelRatio) / 2),
+      Math.floor((canvasHeight * pixelRatio) / 2),
     );
     resolution.value = [gl.drawingBufferWidth, gl.drawingBufferHeight];
     titleCamera.orthographic({
       left: 0,
       right: width,
       top: 0,
-      bottom: -height,
+      bottom: -canvasHeight,
       near: -10,
       far: 10,
     });
     camera.perspective({ aspect: width / height });
+    // La escena ocupa los primeros `height` píxeles del lienzo.
+    const ratio = height / canvasHeight;
+    camera.projectionMatrix[5] *= ratio;
+    camera.projectionMatrix[9] -= 1 - ratio;
     drawTitles();
   };
   resize();
@@ -520,7 +552,7 @@ export const initHelix = async (
     resizeTimer = window.setTimeout(resize, 120);
   };
   addEventListener("resize", queueResize);
-  new ResizeObserver(queueResize).observe(document.querySelector("main")!);
+  new ResizeObserver(queueResize).observe(main);
 
   const pointer = { x: 0, y: 0 };
   if (canMove) {
@@ -620,7 +652,7 @@ export const initHelix = async (
 
     for (const title of titles) {
       const top = title.y - scrollY;
-      title.mesh.visible = top < height + 80 && top + title.height > -80;
+      title.mesh.visible = top < canvasHeight + 80 && top + title.height > -80;
       title.mesh.scale.set(
         title.width + title.pad * 2,
         title.height + title.pad * 2,
